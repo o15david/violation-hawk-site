@@ -12,6 +12,9 @@ build step, plus one Vercel serverless function for the signup form.
 - `api/signup.js` - Vercel serverless function. Validates a signup and, when
   `RESEND_API_KEY` is set, emails it to hello@violationhawk.com via Resend.
   Without the key it accepts and logs the submission and still returns success.
+  A signup must include `terms_accepted` set to true (the form's required
+  Terms and Conditions and Privacy Policy checkbox). Requests without it are
+  rejected with a 400 error.
 - `vercel.json` - clean URLs, function config, basic security headers
 
 ## Deploy steps

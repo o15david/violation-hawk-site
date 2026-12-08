@@ -23,6 +23,7 @@
     });
     data.channels = channels;
     data.no_published_map = form.querySelector('[name="no_published_map"]').checked;
+    data.terms_accepted = form.querySelector('[name="terms_accepted"]').checked;
 
     // Client-side checks mirroring the server validation.
     if (!data.contact_name || !data.work_email || !data.brand_name || !data.brand_website) {
@@ -39,6 +40,10 @@
     }
     if (!data.catalog_size || !data.brand_role) {
       setStatus("Please choose your approximate catalog size and whether you are the brand owner or a distributor.", false);
+      return;
+    }
+    if (!data.terms_accepted) {
+      setStatus("Please agree to the Terms and Conditions and Privacy Policy before submitting.", false);
       return;
     }
 
