@@ -62,6 +62,7 @@ module.exports = async function handler(req, res) {
     brand_role: clean(body.brand_role, 80),
     suspected_retailer: clean(body.suspected_retailer, 200),
     phone: clean(body.phone, 60),
+    terms_accepted: body.terms_accepted === true,
     submitted_at: new Date().toISOString(),
   };
 
@@ -79,6 +80,9 @@ module.exports = async function handler(req, res) {
   if (submission.channels.length === 0) errors.push("at least one channel to scan");
   if (!submission.catalog_size) errors.push("approximate catalog size");
   if (!submission.brand_role) errors.push("brand owner or distributor");
+  if (!submission.terms_accepted) {
+    errors.push("agreement to the Terms and Conditions and Privacy Policy");
+  }
 
   if (errors.length > 0) {
     res.status(400).json({ error: "Please provide: " + errors.join(", ") + "." });
@@ -88,6 +92,7 @@ module.exports = async function handler(req, res) {
   const apiKey = process.env.RESEND_API_KEY;
 
   if (!apiKey) {
+    // Key not configured yet: accept and log so no signup is lost.
     console.log("signup (no RESEND_API_KEY set):", JSON.stringify(submission));
     res.status(200).json({ ok: true, delivered: "logged" });
     return;
@@ -110,6 +115,7 @@ module.exports = async function handler(req, res) {
     "Role: " + submission.brand_role,
     "Most-suspected retailer: " + (submission.suspected_retailer || "not provided"),
     "Phone: " + (submission.phone || "not provided"),
+    "Terms and Privacy Policy accepted: " + (submission.terms_accepted ? "yes" : "no"),
     "Submitted at: " + submission.submitted_at,
   ];
 
@@ -132,6 +138,7 @@ module.exports = async function handler(req, res) {
     if (!resp.ok) {
       const detail = await resp.text();
       console.error("Resend send failed:", resp.status, detail);
+      // The signup itself is valid; log it so it is not lost, and still succeed.
       console.log("signup (email failed, logged):", JSON.stringify(submission));
       res.status(200).json({ ok: true, delivered: "logged" });
       return;
