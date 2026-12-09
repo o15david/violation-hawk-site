@@ -2,13 +2,14 @@
 //
 // Accepts a JSON POST from the signup form in index.html, validates it, and:
 //   - If RESEND_API_KEY is set in the environment, emails the submission to
-//     hello@violationhawk.com via the Resend API.
+//     hello@violationhawk.com and david.snodgrass@gmail.com via the Resend
+//     API (both inboxes are monitored for new signups).
 //   - If the key is absent, logs the submission and still returns success,
 //     so the form works end to end before the key is configured.
 //
 // No secrets live in this file. The key comes only from the environment.
 
-const NOTIFY_TO = "hello@violationhawk.com";
+const NOTIFY_TO = ["hello@violationhawk.com", "david.snodgrass@gmail.com"];
 const FROM = "Violation Hawk <hello@violationhawk.com>";
 
 function isEmail(value) {
@@ -128,7 +129,7 @@ module.exports = async function handler(req, res) {
       },
       body: JSON.stringify({
         from: FROM,
-        to: [NOTIFY_TO],
+        to: NOTIFY_TO,
         reply_to: submission.work_email,
         subject: "Free violation scan request: " + submission.brand_name,
         text: lines.join("\n"),
