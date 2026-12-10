@@ -60,6 +60,7 @@
       .then(function (result) {
         if (result.ok) {
           form.reset();
+          if (window.turnstile) { window.turnstile.reset(); }
           setStatus("Request received. We will email your scan results to your work email. Questions in the meantime: hello@violationhawk.com", true);
         } else {
           setStatus((result.body && result.body.error) || "Something went wrong. Please email hello@violationhawk.com and we will take it from there.", false);
