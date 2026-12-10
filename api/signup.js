@@ -48,6 +48,42 @@ module.exports = async function handler(req, res) {
   }
   body = body || {};
 
+  // Cloudflare Turnstile bot check. Active only when TURNSTILE_SECRET_KEY
+  // is set in the environment, so the form keeps working before the keys
+  // are configured. When active, a submission without a valid token is
+  // rejected before anything is emailed.
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  if (turnstileSecret) {
+    const token = typeof body["cf-turnstile-response"] === "string"
+      ? body["cf-turnstile-response"]
+      : "";
+    let verified = false;
+    if (token) {
+      try {
+        const params = new URLSearchParams();
+        params.append("secret", turnstileSecret);
+        params.append("response", token);
+        const remoteIp = req.headers && req.headers["x-forwarded-for"];
+        if (remoteIp) params.append("remoteip", String(remoteIp).split(",")[0].trim());
+        const verifyResp = await fetch(
+          "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+          { method: "POST", body: params }
+        );
+        const outcome = await verifyResp.json();
+        verified = outcome && outcome.success === true;
+      } catch (err) {
+        console.error("Turnstile verify error:", err);
+        verified = false;
+      }
+    }
+    if (!verified) {
+      res.status(403).json({
+        error: "We could not verify that this request came from a person. Please try again, or email hello@violationhawk.com and we will start your scan from there.",
+      });
+      return;
+    }
+  }
+
   const submission = {
     contact_name: clean(body.contact_name, 120),
     work_email: clean(body.work_email, 200),
