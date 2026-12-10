@@ -341,6 +341,7 @@
       <h2>Get a free violation scan</h2>
       <p class="section-lede">Tell us what to scan. The form collects everything we need to start, so there is no follow-up questionnaire. Questions instead? Email <a href="mailto:hello@violationhawk.com">hello@violationhawk.com</a>.</p>
 
+      <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
       <form id="signup-form" novalidate>
         <div class="form-grid">
           <label>Contact name *
@@ -402,6 +403,7 @@
           <input type="checkbox" name="terms_accepted" value="yes" required>
           <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGptIKte8-Du7oJm"></div>
         <button class="btn btn-gold btn-submit" type="submit">Request my free scan</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
