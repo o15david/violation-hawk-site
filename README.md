@@ -9,6 +9,18 @@ build step, plus one Vercel serverless function for the signup form.
   what we take over, comparison, pricing, FAQ, free-scan signup form)
 - `styles.css` - all styling, responsive, no external assets
 - `script.js` - signup form validation and submission to `/api/signup`
+- `tracker.js` - first-party session tracker, loaded on every page. Records
+  the path of a visit (session start with referrer, page views, section
+  views, clicks, signup form steps by field name only, session end) and
+  posts batches to `/api/track`. It never reads or sends typed field
+  values.
+- `api/track.js` - Vercel serverless function. Validates tracking event
+  batches (JSON or sendBeacon text/plain) against a whitelist and inserts
+  them into the Supabase `web` schema (web_sessions, web_events) using the
+  `SUPABASE_SERVICE_ROLE_KEY` environment variable. Without the key it
+  accepts and logs batches and still returns success. The DDL for the
+  schema lives in the MAP workspace at
+  `map-violation-monitoring/db/web-schema-ddl.sql`.
 - `api/signup.js` - Vercel serverless function. Validates a signup and, when
   `RESEND_API_KEY` is set, emails it to hello@violationhawk.com via Resend.
   Without the key it accepts and logs the submission and still returns success.
@@ -34,12 +46,17 @@ build step, plus one Vercel serverless function for the signup form.
    - `www`: CNAME record to `cname.vercel-dns.com`
    Use the exact values Vercel shows on the Domains screen if they differ,
    since Vercel is the source of truth for its own records.
-6. In the Vercel project, set the environment variable `RESEND_API_KEY`
+6. In the Vercel project, set the environment variable
+   `SUPABASE_SERVICE_ROLE_KEY` (Production) to the service_role key from
+   the Supabase project (Settings, API), so `/api/track` can store session
+   events. The `web` schema DDL must also have been run once in the
+   Supabase SQL editor (see above).
+7. In the Vercel project, set the environment variable `RESEND_API_KEY`
    (Settings, Environment Variables) once the Resend key is available, and
    redeploy. Until then the form accepts and logs signups without emailing.
    The sending domain violationhawk.com must also be verified in Resend for
    delivery from hello@violationhawk.com to work.
-7. Send a real test signup and confirm the email arrives at
+8. Send a real test signup and confirm the email arrives at
    hello@violationhawk.com before announcing the URL.
 
 ## Notes

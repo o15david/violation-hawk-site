@@ -22,22 +22,22 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-gold btn-small" href="#signup">Get a free violation scan</a>
+    <a class="btn btn-gold btn-small" href="#signup" data-track="cta-header-scan">Get a free violation scan</a>
   </div>
 </header>
 
 <main id="top">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero" data-track-section="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">MAP violation monitoring and enforcement, done for you</p>
         <h1>MAP violations handled. <span class="h1-accent">You review and approve. We send.</span></h1>
         <p class="lede">Violation Hawk watches your prices across marketplaces and dealer sites, catches sellers advertising below your MAP, and does the enforcement legwork: evidence, seller identification, notices written on your template and your ladder, rechecks, and follow-up until the price is fixed. Your MAP person stays in charge. Their job shrinks to a quick review and a yes, and we send the notice. Prefer to send it yourself? Copy and paste the finished notice into your own email.</p>
         <div class="hero-cta">
-          <a class="btn btn-gold" href="#signup">Get a free violation scan</a>
-          <a class="btn btn-outline" href="#how">See how it works</a>
+          <a class="btn btn-gold" href="#signup" data-track="cta-hero-scan">Get a free violation scan</a>
+          <a class="btn btn-outline" href="#how" data-track="cta-hero-how">See how it works</a>
         </div>
         <ul class="hero-proof">
           <li>No demo call required</li>
@@ -99,7 +99,7 @@
   </section>
 
   <!-- TRUST STRIP -->
-  <section class="trust-strip" aria-label="Channels monitored and what every finding includes">
+  <section class="trust-strip" data-track-section="channels" aria-label="Channels monitored and what every finding includes">
     <div class="wrap">
       <div class="trust-channels">
         <span class="trust-label">Channels we monitor</span>
@@ -264,7 +264,7 @@
             <li>Repeat-offender tracking</li>
             <li>Dashboard with violations-over-time graph, plus PDF management reports</li>
           </ul>
-          <a class="btn btn-gold" href="#signup">Start with a free scan</a>
+          <a class="btn btn-gold" href="#signup" data-track="cta-pricing-standard">Start with a free scan</a>
         </div>
         <div class="price-card">
           <div class="price-card-top">
@@ -278,7 +278,7 @@
             <li>Full enforcement ladder, including final-strike notices</li>
             <li>Dealer complaint intake: your dealers can report violators straight to us</li>
           </ul>
-          <a class="btn btn-navy" href="#signup">Start with a free scan</a>
+          <a class="btn btn-navy" href="#signup" data-track="cta-pricing-expanded">Start with a free scan</a>
         </div>
       </div>
     </div>
@@ -404,7 +404,7 @@
           <span>I agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms and Conditions</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
         </label>
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGptIKte8-Du7oJm"></div>
-        <button class="btn btn-gold btn-submit" type="submit">Request my free scan</button>
+        <button class="btn btn-gold btn-submit" type="submit" data-track="form-submit-button">Request my free scan</button>
         <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -444,5 +444,6 @@
 </footer>
 
 <script src="script.js"></script>
+<script src="tracker.js"></script>
 </body>
 </html>
